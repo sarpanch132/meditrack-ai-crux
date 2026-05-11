@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: white;
+  background: #030712;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #030712;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  background: #030712;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+option {
+  color: #0f172a;
+}
+
+.animated-bg {
+  background:
+    radial-gradient(circle at 15% 8%, rgba(34, 211, 238, 0.22), transparent 24rem),
+    radial-gradient(circle at 85% 0%, rgba(139, 92, 246, 0.26), transparent 24rem),
+    radial-gradient(circle at 60% 75%, rgba(29, 78, 216, 0.25), transparent 22rem),
+    linear-gradient(145deg, #020617 0%, #070713 45%, #020617 100%);
+}
+
+.animated-bg::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.8;
+  background-image:
+    linear-gradient(110deg, transparent 0 43%, rgba(124, 58, 237, 0.35) 44%, rgba(34, 211, 238, 0.25) 45%, transparent 46% 100%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+  background-size: 140% 140%, 56px 56px;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.screen-shell {
+  animation: screenIn 0.28s ease both;
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+.pressable {
+  transform: translateY(0) scale(1);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.pressable:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.35));
+}
+
+.progress-ring {
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 58%, transparent 60%),
+    conic-gradient(from 180deg, #22d3ee 0 72%, rgba(255, 255, 255, 0.25) 72% 100%);
+  animation: ringIn 1s ease both;
+}
+
+.streak-glow {
+  animation: streakGlow 2.2s ease-in-out infinite alternate;
+}
+
+.low-stock-pulse {
+  animation: lowStockPulse 1.8s ease-in-out infinite alternate;
+}
+
+.alarm-pulse {
+  animation: alarmPulse 1.45s ease-in-out infinite alternate;
+}
+
+.bell-ring {
+  transform-origin: 50% 0;
+  animation: bellRing 1.4s ease-in-out infinite;
+}
+
+.due-now-glow {
+  animation: dueNowGlow 1.6s ease-in-out infinite alternate;
+}
+
+.location-pulse {
+  animation: locationPulse 2.4s ease-in-out infinite alternate;
+}
+
+.scanner-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-beam::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0) 0%,
+    rgba(34, 211, 238, 0.42) 46%,
+    rgba(34, 211, 238, 0) 100%
+  );
+  animation: scannerBeam 2.2s ease-in-out infinite;
+}
+
+.label {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+}
+
+.input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.13);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, -2%, 0);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ringIn {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes streakGlow {
+  from {
+    box-shadow: 0 18px 45px rgba(124, 58, 237, 0.22);
+  }
+  to {
+    box-shadow: 0 22px 60px rgba(34, 211, 238, 0.28);
+  }
+}
+
+@keyframes lowStockPulse {
+  from {
+    box-shadow: 0 16px 36px rgba(249, 115, 22, 0.14);
+  }
+  to {
+    box-shadow: 0 20px 48px rgba(249, 115, 22, 0.3);
+  }
+}
+
+@keyframes alarmPulse {
+  from {
+    box-shadow: 0 22px 60px rgba(124, 58, 237, 0.24);
+  }
+  to {
+    box-shadow: 0 28px 80px rgba(34, 211, 238, 0.32);
+  }
+}
+
+@keyframes bellRing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes dueNowGlow {
+  from {
+    box-shadow: 0 18px 44px rgba(124, 58, 237, 0.18);
+  }
+  to {
+    box-shadow: 0 22px 56px rgba(34, 211, 238, 0.36);
+  }
+}
+
+@keyframes scannerBeam {
+  from {
+    transform: translateY(-115%);
+  }
+  to {
+    transform: translateY(120%);
+  }
+}
+
+@keyframes locationPulse {
+  from {
+    box-shadow: 0 18px 50px rgba(34, 211, 238, 0.16);
+  }
+  to {
+    box-shadow: 0 25px 64px rgba(124, 58, 237, 0.26);
+  }
+}
